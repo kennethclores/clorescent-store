@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLORESCENT | Tactical Fragrances</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon / Tab Logo -->
+<link rel="icon" type="image/png" href="clorescent no bg.png">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="clorescent no bg.png" alt="Clorescent Logo" class="nav-logo-img">
+            <span class="brand-title">CLORESCENT</span>
+        </div>
+        <ul class="nav-links">
+            <a href="#home">HOME</a>
+    <a href="#fragrances">FRAGRANCES</a>
+    <a href="#about">ABOUT</a>
+    <a href="#faqs">FAQS</a>
+<button id="open-track-btn" class="nav-btn-track" type="button">
+  <i class="fa-solid fa-location-dot"></i> TRACK ORDER
+</button>
+        </ul>
+        <div class="cart-icon" id="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>SCENT OF VICTORY</h1>
+            <p>Elevate your aura with tactical luxury fragrances.</p>
+            <a href="#products" class="btn">Shop Collection</a>
+        </div>
+    </header>
+
+    <!-- PRODUCTS SECTION -->
+     <section id="fragrances" class="products-section"></section>
+    <section id="products" class="products-section">
+        <h2>FEATURED FRAGRANCES</h2>
+
+        <!-- BRAND FILTER BUTTONS -->
+         <div class="search-and-filter-container">
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search perfume name, brand, or notes...">
+    </div>
+</div>
+         
+        <div class="brand-filter-container">
+            <button class="filter-btn active" data-brand="all">ALL BRANDS</button>
+            <button class="filter-btn" data-brand="Hawas">HAWAS</button>
+            <button class="filter-btn" data-brand="Afnan">AFNAN</button>
+            <button class="filter-btn" data-brand="Armaf">ARMAF</button>
+            <button class="filter-btn" data-brand="Velixir">VELIXIR</button>
+            <button class="filter-btn" data-brand="Mykonos">MYKONOS</button>
+            <button class="filter-btn" data-brand="Other">OTHER</button>
+        </div>
+
+        <div class="product-grid" id="product-container">
+            <!-- Products from Firebase will load here -->
+        </div>
+    </section>
+
+    <!-- SHOPPING CART MODAL -->
+    <div id="cart-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" id="close-cart">&times;</span>
+            <h2><i class="fa-solid fa-cart-shopping"></i> Your Tactical Cart</h2>
+            <div id="cart-items" class="cart-items-container">
+                <!-- Cart items list -->
+            </div>
+            <div class="cart-summary">
+                <h3>Total: <span id="cart-total">₱0</span></h3>
+                <button class="btn-checkout" id="checkout-btn">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+    
+
+    
+
+    <!-- CUSTOM POP-UP NOTIFICATION MODAL -->
+    <div id="toast-notification" class="toast-modal">
+        <div class="toast-card">
+            <div id="toast-icon" class="toast-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="toast-title">SUCCESS</h3>
+            <p id="toast-message">Item added to cart successfully!</p>
+            <button id="toast-close-btn" class="toast-btn">OK</button>
+        </div>
+    </div>
+
+
+    <script type="module" src="app.js"></script>
+<!-- ==========================================
+     ABOUT US SECTION
+     ========================================== -->
+     
+<section id="about" class="about-section">
+    <div class="about-card">
+        <h2><i class="fa-solid fa-shield-halved"></i> ABOUT CLORESCENT</h2>
+        <p>
+            Welcome to <strong>Clorescent</strong>—your premier destination for tactical luxury fragrances. 
+            We specialize in bringing you authentic, high-performance middle-eastern, indonesian scent and designer scents 
+            that make a bold statement. Every bottle in our collection is curated to ensure long-lasting 
+            performance and an unforgettable aura. Elevate your presence and command every room.
+        </p>
+    </div>
+</section>
+
+<!-- ==========================================
+     FREQUENTLY ASKED QUESTIONS (FAQs)
+     ========================================== -->
+<section id="faqs" class="faq-section">
+    <h2 class="section-title"><i class="fa-solid fa-circle-question"></i> FREQUENTLY ASKED QUESTIONS</h2>
+    
+    <div class="faq-container">
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Are all your fragrances 100% authentic?</span>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, 100%! All perfumes sold at Clorescent are guaranteed original and sourced directly from official distributors and trusted suppliers.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>How long does delivery take?</span>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <p>For Metro Manila orders, delivery typically takes within the days. For provincial areas, it takes 3–7 days via JNT or LBC.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What payment methods do you accept?</span>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <p>We accept Cash on Delivery (COD), GCash, and Maya payments upon checkout.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>How should I store my perfumes to last longer?</span>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Keep your fragrances in a cool, dry place away from direct sunlight and extreme heat (avoid keeping them in the bathroom) to maintain their concentration and scent profile.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- PRODUCT DETAILS MODAL -->
+<div id="product-details-modal" class="modal" style="display: none;">
+    <div class="modal-content product-details-card">
+        <span id="close-details-modal" class="close">&times;</span>
+        <div class="details-grid">
+            <div class="details-img-container">
+                <img id="detail-img" src="" alt="Perfume Image">
+            </div>
+            <div class="details-info">
+                <span id="detail-brand" class="brand-badge">BRAND</span>
+                <h2 id="detail-name">Perfume Name</h2>
+                <p id="detail-desc">Description notes...</p>
+                <div class="details-stats">
+                    <span id="detail-stock" class="stock-count"><i class="fa-solid fa-boxes-stacked"></i> Stock: 0</span>
+                    <span id="detail-sold" class="sold-count"><i class="fa-solid fa-fire"></i> Sold: 0</span>
+                </div>
+                <div id="detail-price" class="price">₱0</div>
+                
+                <div class="qty-selector">
+                    <label>Quantity:</label>
+                    <div class="qty-control">
+                        <button id="qty-minus-btn" class="qty-btn">-</button>
+                        <input type="number" id="detail-qty-input" value="1" min="1" readonly>
+                        <button id="qty-plus-btn" class="qty-btn">+</button>
+                    </div>
+                </div>
+
+                <button id="detail-add-cart-btn" class="add-to-cart" style="margin-top: 15px;">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span id="close-edit" class="close">&times;</span>
+        <h2><i class="fa-solid fa-pen-to-square"></i> Edit Fragrance Details</h2>
+        
+        <form id="edit-product-form">
+            <input type="hidden" id="edit-prod-id">
+            <input type="hidden" id="edit-prod-img-current">
+
+            <div class="form-group">
+                <label>Perfume Name:</label>
+                <input type="text" id="edit-prod-name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Brand:</label>
+                <select id="edit-prod-brand" required>
+                    <option value="Hawas">Hawas</option>
+                    <option value="Afnan">Afnan</option>
+                    <option value="Armaf">Armaf</option>
+                    <option value="Velixir">Velixir</option>
+                    <option value="Mykonos">Mykonos</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (PHP):</label>
+                <input type="number" id="edit-prod-price" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <input type="text" id="edit-prod-desc">
+            </div>
+
+            <div class="form-group">
+                <label>Update Image File (Optional):</label>
+                <input type="file" id="edit-prod-img-file" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity:</label>
+                <input type="number" id="edit-prod-stock" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Items Sold:</label>
+                <input type="number" id="edit-prod-sold" min="0" required>
+            </div>
+
+            <button type="submit" class="btn-save">Save Changes</button>
+        </form>
+    </div>
+</div>
+<!-- ADVANCED CHECKOUT MODAL -->
+<div id="checkout-modal" class="modal" style="display: none;">
+    <div class="modal-content checkout-container-card">
+        <span id="close-checkout-modal" class="close">&times;</span>
+        
+        <div class="checkout-header">
+            <h2>Complete Your Order</h2>
+            <p>Review what you ordered, then enter your name and delivery address.</p>
+        </div>
+
+        <form id="checkout-form">
+            <!-- WHAT YOU ORDERED SECTION WITH IMAGES & CONTROLS -->
+            <div class="checkout-section">
+                <h3><i class="fa-solid fa-bag-shopping"></i> What You Ordered</h3>
+                <div id="checkout-order-items" class="checkout-order-items-grid"></div>
+            </div>
+
+<!-- YOUR NAME & ADDRESS -->
+<div class="checkout-section">
+    <h3><i class="fa-solid fa-user-location"></i> Your Name & Address</h3>
+    <p class="section-desc">Fill in your details so we can confirm payment and delivery for your order.</p>
+    
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="cust-name" placeholder="Juan Dela Cruz" required>
+        </div>
+        <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="cust-email" placeholder="you@email.com" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Phone *</label>
+        <input type="tel" id="cust-phone" placeholder="0917 123 4567" required>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label>Region *</label>
+            <select id="cust-region" class="form-control-select" required>
+                <option value="">Loading Regions...</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Province *</label>
+            <select id="cust-province" class="form-control-select" disabled required>
+                <option value="">Select Region First...</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label>City / Municipality *</label>
+            <select id="cust-city" class="form-control-select" disabled required>
+                <option value="">Select Province First...</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Barangay *</label>
+            <select id="cust-brgy" class="form-control-select" disabled required>
+                <option value="">Select City First...</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label>Street / House No. *</label>
+            <input type="text" id="cust-street" placeholder="#3993 Mapalad Street" required>
+        </div>
+        <div class="form-group">
+            <label>ZIP Code </label>
+            <input type="text" id="cust-landmark" placeholder="e.g. 1100 / Near 7-Eleven">
+        </div>
+    </div>
+</div>
+
+            <!-- DELIVERY TYPE -->
+            <div class="checkout-section">
+                <h3><i class="fa-solid fa-truck-fast"></i> Delivery Type *</h3>
+                <div class="option-cards-grid">
+                    <label class="option-card active">
+                        <input type="radio" name="delivery_type" value="LBC Express" checked>
+                        <div class="option-card-content">
+                            <strong>LBC Express</strong>
+                            <small>Nationwide (3-5 days)</small>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="delivery_type" value="Lalamove / Grab">
+                        <div class="option-card-content">
+                            <strong>Lalamove / Grab</strong>
+                            <small>Same-day delivery (Metro Manila)</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- PAYMENT METHOD (E-Wallet / Bank Transfer Only) -->
+<div class="form-group" style="margin-bottom: 16px;">
+  <label style="color: #00f0ff; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">
+    <i class="fa-solid fa-wallet"></i> Payment Method *
+  </label>
+  <div class="option-card active" style="cursor: default; border-color: #00f0ff; background: rgba(0, 240, 255, 0.08); padding: 12px; border-radius: 6px;">
+    <input type="radio" name="payment_method" value="E-Wallet / Bank Transfer (GCash, Maya, MariBank)" checked style="display: none;">
+    <div style="font-weight: bold; color: #fff; font-size: 14px;">E-Wallet / Bank Transfer</div>
+    <div style="font-size: 12px; color: #8b978f; margin-top: 2px;">GCash / Maya / MariBank / InstaPay</div>
+    <div style="font-size: 11px; color: #00f0ff; margin-top: 6px;">
+      <i class="fa-solid fa-circle-info"></i> Once we confirm your order, we will send you the payment details via email.
+    </div>
+  </div>
+</div>
+
+<!-- SPECIAL INSTRUCTIONS -->
+<div class="form-group" style="margin-bottom: 16px;">
+  <label for="cust-instructions" style="color: #00f0ff; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">
+    <i class="fa-solid fa-note-sticky"></i> Anything we should know? (Optional)
+  </label>
+  <textarea 
+    id="cust-instructions" 
+    rows="2" 
+    placeholder="Gift wrapping, landmark for the rider, preferred delivery day..." 
+    style="width: 100%; box-sizing: border-box; background: #141f29; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 6px; padding: 10px; color: #fff; font-size: 13px; resize: vertical; outline: none; font-family: inherit;"></textarea>
+</div>
+
+            <!-- ORDER SUMMARY & SUBMIT -->
+            <div class="checkout-summary-box">
+                <div class="summary-row">
+                    <span>Order Total:</span>
+                    <strong id="checkout-total-price">₱0</strong>
+                </div>
+                <button type="submit" id="submit-order-btn" class="btn-submit-order">SUBMIT ORDER</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ORDER SUCCESS / PENDING CONFIRMATION MODAL -->
+<div id="order-success-modal" class="modal" style="display: none;">
+    <div class="modal-content success-card">
+        <div class="success-icon-wrapper">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        
+        <span class="pending-badge">PENDING CONFIRMATION</span>
+        <h2>Order Received</h2>
+        <p class="success-subtitle">Thank you! Your order is pending. Once we confirm it, we'll send you the payment details.</p>
+
+        <div class="success-order-box">
+            <h4 id="success-order-id">ORDER #------</h4>
+            <div id="success-items-list" class="success-items-list"></div>
+            <div class="success-total-row">
+                <span>ORDER TOTAL</span>
+                <strong id="success-total-price">₱0 PHP</strong>
+            </div>
+        </div>
+
+        <div class="success-actions">
+            <button id="btn-continue-shopping" class="btn-success-primary">CONTINUE SHOPPING</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pigilan ang Right Click Menu
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // Pigilan ang Inspect Element / Developer Tools Key Shortcuts
+    document.addEventListener('keydown', function(e) {
+        // F12 key
+        if (e.keyCode === 123) {
+            e.preventDefault();
+        }
+        // Ctrl+Shift+I (Inspect)
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+            e.preventDefault();
+        }
+        // Ctrl+Shift+J (Console)
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+            e.preventDefault();
+        }
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && e.keyCode === 85) {
+            e.preventDefault();
+        }
+        // Ctrl+S (Save Page)
+        if (e.ctrlKey && e.keyCode === 83) {
+            e.preventDefault();
+        }
+    });
+</script>
+
+
+<!-- TRACK ORDER MODAL -->
+<div id="track-order-modal" style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; padding: 15px; box-sizing: border-box;">
+  <div style="background: #0f1923; border: 1px solid #00f0ff; border-radius: 8px; width: 100%; max-width: 480px; padding: 24px; color: #ece8e1; position: relative; box-shadow: 0 0 25px rgba(0,240,255,0.2);">
+    <span id="close-track-modal" style="position: absolute; right: 18px; top: 14px; font-size: 22px; color: #8b978f; cursor: pointer;">&times;</span>
+    <h3 style="color: #00f0ff; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-magnifying-glass-location"></i> Track Your Order</h3>
+    <p style="font-size: 12px; color: #8b978f; margin: 0 0 16px;">Ilagay ang iyong Order ID o Email Address para makita ang live status.</p>
+
+    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+      <input type="text" id="track-input" placeholder="Order ID (e.g. W7OYOJIO) or Email" style="flex: 1; background: #141f29; border: 1px solid #23313d; color: #fff; padding: 10px; border-radius: 6px; outline: none;">
+      <button id="track-search-btn" style="background: #00f0ff; color: #0f1923; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">Track</button>
+    </div>
+
+    <div id="track-result-container" style="max-height: 300px; overflow-y: auto;"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init("hl6W_FfJWT9geIBZJ");
+   })();
+</script>
+
+
+</body>
+</html>

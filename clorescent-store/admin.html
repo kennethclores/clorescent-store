@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clorescent Admin Portal</title>
+<link rel="icon" type="image/png" href="clorescent no bg.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+<!-- ADMIN LOGIN CARD -->
+<div id="admin-login-card" class="login-modal" style="display: flex;">
+<div class="login-card-content">
+<h2><i class="fa-solid fa-lock"></i> ADMIN ACCESS</h2>
+<form id="admin-login-form">
+<input type="email" id="login-email" placeholder="Admin Email" required class="form-control">
+<input type="password" id="login-password" placeholder="Password" required class="form-control">
+<button type="submit" class="btn-login">LOGIN</button>
+</form>
+<p id="login-error" style="color: #ff4655; margin-top: 10px; text-align: center; font-size: 0.85rem;"></p>
+</div>
+</div>
+
+<!-- MAIN ADMIN DASHBOARD -->
+<div id="admin-dashboard-view" style="display: none;">
+<div class="admin-layout">
+
+<!-- SIDEBAR NAVIGATION -->
+<aside class="sidebar">
+<div class="sidebar-brand">
+<img src="clorescent no bg.png" alt="Logo" class="sidebar-logo">
+<span>CLORESCENT</span>
+</div>
+
+<div class="sidebar-menu">
+<button class="menu-btn active" data-target="section-dashboard">
+<i class="fa-solid fa-chart-line"></i> Dashboard / Stats
+</button>
+<button class="menu-btn" data-target="section-orders">
+<i class="fa-solid fa-cart-shopping"></i> Customer Orders
+</button>
+<button class="menu-btn" data-target="section-inventory">
+<i class="fa-solid fa-boxes-stacked"></i> Inventory / Products
+</button>
+</div>
+
+<div class="sidebar-footer">
+<button id="logout-btn" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+</div>
+</aside>
+
+<!-- MAIN CONTENT AREA -->
+<main class="admin-main-content">
+
+<!-- SECTION 1: DASHBOARD / STATS -->
+<section id="section-dashboard" class="admin-tab-section active">
+<h2 class="page-title"><i class="fa-solid fa-chart-line"></i> DASHBOARD OVERVIEW</h2>
+<div class="stats-grid">
+<div class="stat-card">
+<i class="fa-solid fa-bag-shopping stat-icon"></i>
+<div>
+<h3 id="stat-total-orders">0</h3>
+<p>Total Orders</p>
+</div>
+</div>
+<div class="stat-card">
+<i class="fa-solid fa-coins stat-icon"></i>
+<div>
+<h3 id="stat-total-sales">₱0</h3>
+<p>Total Approved Revenue</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 2: CUSTOMER ORDERS LIST WITH STATUS TABS -->
+<section id="section-orders" class="admin-tab-section">
+<h2 class="page-title"><i class="fa-solid fa-cart-shopping"></i> CUSTOMER ORDERS</h2>
+
+<!-- ORDER STATUS FILTER TABS -->
+<div class="order-tabs" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+  <button class="order-tab-btn active" data-status="all">All Orders</button>
+  <button class="order-tab-btn" data-status="Pending for Approval">Pending Approval</button>
+  <button class="order-tab-btn" data-status="Pending for Payment">Pending Payment</button>
+  <button class="order-tab-btn" data-status="Payment Received">Payment Received</button>
+  <button class="order-tab-btn" data-status="Shipped">Shipped</button>
+  <button class="order-tab-btn" data-status="Completed">Completed</button>
+  <button class="order-tab-btn" data-status="Declined">Declined</button>
+</div>
+
+<div id="orders-list-container"></div>
+
+<!-- PAGINATION CONTROLS -->
+<div class="pagination-container">
+<button id="prev-page-btn" class="page-btn"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+<span id="page-indicator" class="page-indicator">Page 1</span>
+<button id="next-page-btn" class="page-btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+</div>
+</section>
+
+<!-- SECTION 3: INVENTORY MANAGEMENT -->
+<section id="section-inventory" class="admin-tab-section">
+<h2 class="page-title"><i class="fa-solid fa-plus-circle"></i> ADD NEW FRAGRANCE</h2>
+<form id="add-product-form">
+<div class="form-group">
+<label for="prod-name">Perfume Name:</label>
+<input type="text" id="prod-name" placeholder="e.g. Hawas Ice" required>
+</div>
+<div class="form-group">
+<label for="prod-brand">Brand:</label>
+<select id="prod-brand" required>
+<option value="">Select Brand</option>
+<option value="Hawas">Hawas</option>
+<option value="Afnan">Afnan</option>
+<option value="Armaf">Armaf</option>
+<option value="Velixir">Velixir</option>
+<option value="Mykonos">Mykonos</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label for="prod-price">Price (PHP):</label>
+<input type="number" id="prod-price" placeholder="1800" required>
+</div>
+<div class="form-group">
+<label for="prod-desc">Description:</label>
+<input type="text" id="prod-desc" placeholder="Fragrance notes...">
+</div>
+<div class="form-group">
+<label for="prod-img-file">Image File (PNG/JPG):</label>
+<input type="file" id="prod-img-file" accept="image/*">
+</div>
+<div class="form-group">
+<label for="prod-stock">Stock Quantity:</label>
+<input type="number" id="prod-stock" value="10" min="0" required>
+</div>
+<div class="form-group">
+<label for="prod-sold">Items Sold (Initial):</label>
+<input type="number" id="prod-sold" value="0" min="0" required>
+</div>
+<button type="submit">+ Add to Inventory</button>
+</form>
+
+<h2 class="page-title" style="margin-top: 40px;"><i class="fa-solid fa-boxes-stacked"></i> CURRENT INVENTORY</h2>
+<div id="admin-product-container"></div>
+</section>
+
+</main>
+</div>
+</div>
+
+<!-- ORDER REVIEW MODAL -->
+<div id="order-review-modal" class="modal" style="display: none;">
+<div class="modal-content">
+<span id="close-order-review" class="close">&times;</span>
+<h2><i class="fa-solid fa-receipt"></i> Order Details Review</h2>
+<div id="order-review-body" style="margin-top: 15px;"></div>
+<div class="modal-actions" style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+<button id="modal-approve-btn" class="btn-approve" style="padding: 10px 20px;"><i class="fa-solid fa-check"></i> Approve Order</button>
+<button id="modal-decline-btn" class="btn-decline" style="padding: 10px 20px;"><i class="fa-solid fa-xmark"></i> Decline Order</button>
+</div>
+</div>
+</div>
+
+<!-- EDIT PRODUCT MODAL -->
+<div id="edit-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span id="close-edit" class="close">&times;</span>
+        <h2><i class="fa-solid fa-pen-to-square"></i> Edit Fragrance Details</h2>
+        
+        <form id="edit-product-form">
+            <input type="hidden" id="edit-prod-id">
+            <input type="hidden" id="edit-prod-img-current">
+
+            <div class="form-group">
+                <label>Perfume Name:</label>
+                <input type="text" id="edit-prod-name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Brand:</label>
+                <select id="edit-prod-brand" required>
+                    <option value="Hawas">Hawas</option>
+                    <option value="Afnan">Afnan</option>
+                    <option value="Armaf">Armaf</option>
+                    <option value="Velixir">Velixir</option>
+                    <option value="Mykonos">Mykonos</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (PHP):</label>
+                <input type="number" id="edit-prod-price" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <input type="text" id="edit-prod-desc">
+            </div>
+
+            <div class="form-group">
+                <label>Update Image File (Optional):</label>
+                <input type="file" id="edit-prod-img-file" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity:</label>
+                <input type="number" id="edit-prod-stock" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Items Sold:</label>
+                <input type="number" id="edit-prod-sold" min="0" required>
+            </div>
+
+            <button type="submit" class="btn-save">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+<!-- REUSABLE POP-UP TOAST NOTIFICATION (Fixed Placement) -->
+<div id="toast-notification" class="toast-overlay" style="display: none;">
+<div class="toast-card">
+<div id="toast-icon" class="toast-icon"></div>
+<h3 id="toast-title">NOTIFICATION</h3>
+<p id="toast-message">Message details...</p>
+<button id="toast-close-btn" class="toast-btn">CONTINUE</button>
+</div>
+</div>
+
+<script type="module" src="app.js"></script>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init("hl6W_FfJWT9geIBZJY"); // Palitan ng Public Key mo mula sa EmailJS Dashboard
+   })();
+</script>
+
+<!-- EMAILJS SDK FOR ADMIN PANEL -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init("hl6W_FfJWT9geIBZJ");
+   })();
+</script>
+
+
+</body>
+</html>
